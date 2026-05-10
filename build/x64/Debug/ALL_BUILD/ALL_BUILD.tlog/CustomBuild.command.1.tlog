@@ -1,0 +1,10 @@
+^C:\USERS\KENNY BUI\DOWNLOADS\CLASSES\ECE3340 NUM METHODS\ECE3340-KESSEL-MAIN\ECE3340-KESSEL-MAIN\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Kenny Bui/Downloads/CLASSES/ECE3340 Num Methods/ece3340-kessel-main/ece3340-kessel-main" "-BC:/Users/Kenny Bui/Downloads/CLASSES/ECE3340 Num Methods/ece3340-kessel-main/ece3340-kessel-main/build" --check-stamp-file "C:/Users/Kenny Bui/Downloads/CLASSES/ECE3340 Num Methods/ece3340-kessel-main/ece3340-kessel-main/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

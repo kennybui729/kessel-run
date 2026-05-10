@@ -1,0 +1,125 @@
+Fetching registry information from https://github.com/microsoft/vcpkg (HEAD)...
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/cl.exe
+The following packages will be built and installed:
+  * egl-registry:x64-windows@2025-05-27 -- git+https://github.com/microsoft/vcpkg@980ed62fded868a1cb66460b32704aca030af013
+    glew:x64-windows@2.3.1 -- git+https://github.com/microsoft/vcpkg@edfc7053968c85e646897acc2f6f1c94d1690499
+    glfw3:x64-windows@3.4#1 -- git+https://github.com/microsoft/vcpkg@d4bbd4f27c2ca619f57778985120cddcedadb1cc
+    glm:x64-windows@1.0.3 -- git+https://github.com/microsoft/vcpkg@fbe815929bda5a29c7d1890ddae28f31e8fe4f5d
+    imgui[core,glfw-binding,opengl3-binding]:x64-windows@1.91.9 -- git+https://github.com/microsoft/vcpkg@cecad336497c19491c07fead1897ac139a173ed2
+    implot:x64-windows@1.0 -- git+https://github.com/microsoft/vcpkg@3394c439224962633ccd334f3f44a1f55efd7f65
+    opengl:x64-windows@2022-12-04#3 -- git+https://github.com/microsoft/vcpkg@c3ae71738f88449ebcd781cef60d9a253fa091d4
+  * opengl-registry:x64-windows@2026-01-26 -- git+https://github.com/microsoft/vcpkg@0cd17c3b57221250d5ba174580f0a2993853ce34
+  * vcpkg-cmake:x64-windows@2024-04-23 -- git+https://github.com/microsoft/vcpkg@e74aa1e8f93278a8e71372f1fa08c3df420eb840
+  * vcpkg-cmake-config:x64-windows@2024-05-23 -- git+https://github.com/microsoft/vcpkg@97a63e4bc1a17422ffe4eff71da53b4b561a7841
+Additional packages (*) will be modified to complete this operation.
+Restored 10 package(s) from C:\Users\Kenny Bui\AppData\Local\vcpkg\archives in 449 ms. Use --debug to see more details.
+Installing 1/10 vcpkg-cmake-config:x64-windows@2024-05-23...
+vcpkg-cmake-config:x64-windows@2024-05-23 package ABI: 2c147edd0844c54835887b8dbdd933a13368d33c8f653fe57a8fc8212d64a114
+Elapsed time to handle vcpkg-cmake-config:x64-windows: 28.9 ms
+Installing 2/10 vcpkg-cmake:x64-windows@2024-04-23...
+vcpkg-cmake:x64-windows@2024-04-23 package ABI: 12ae32ea3102a1cd01e52f183030e64ddd882c037e0cca32d84002ad40a6ae4c
+Elapsed time to handle vcpkg-cmake:x64-windows: 47.2 ms
+Installing 3/10 egl-registry:x64-windows@2025-05-27...
+egl-registry:x64-windows@2025-05-27 package ABI: a0244fe52d43929958b587fc7b4a588148a688fee3e06b709c522fa09a1cfff1
+Elapsed time to handle egl-registry:x64-windows: 31.7 ms
+Installing 4/10 opengl-registry:x64-windows@2026-01-26...
+opengl-registry:x64-windows@2026-01-26 package ABI: b08930ecdf9c1b23628f53ace661ac5753f499f76c74710ffd4295cfffe5b4ab
+Elapsed time to handle opengl-registry:x64-windows: 47.1 ms
+Installing 5/10 opengl:x64-windows@2022-12-04#3...
+opengl:x64-windows@2022-12-04#3 package ABI: 056f5afc9641cf0890d7a3666c5783c497e068b15cc32a195e73b8758022a294
+Elapsed time to handle opengl:x64-windows: 29.9 ms
+Installing 6/10 glew:x64-windows@2.3.1...
+glew:x64-windows@2.3.1 package ABI: 5f4c7523633dacf9fbdc62cc4fd98d5c5dfb7afd058c35c150939e4b56a5a31d
+Elapsed time to handle glew:x64-windows: 110 ms
+Installing 7/10 glfw3:x64-windows@3.4#1...
+glfw3:x64-windows@3.4#1 package ABI: b8bc9e224888cf34d3894ee7ec2e81d15935aa2850c14fea5640df6ffedf5ed8
+Elapsed time to handle glfw3:x64-windows: 47 ms
+Installing 8/10 glm:x64-windows@1.0.3...
+glm:x64-windows@1.0.3 package ABI: 117450c920fad1b24af6c54abbdbb3c965e0cfa07bf7e74adef143a9b5e66f49
+Elapsed time to handle glm:x64-windows: 225 ms
+Installing 9/10 imgui[core,glfw-binding,opengl3-binding]:x64-windows@1.91.9...
+imgui[core,glfw-binding,opengl3-binding]:x64-windows@1.91.9 package ABI: 3324154984bbed4380fe71afa0fd32a497daca8cdfb8655cd9b6182dbfe7afdd
+Elapsed time to handle imgui:x64-windows: 71 ms
+Installing 10/10 implot:x64-windows@1.0...
+implot:x64-windows@1.0 package ABI: 4394792fcbebfc7d5880a8bef611b0d9e7cfae7461a13ba7b640b319ea1636cd
+Elapsed time to handle implot:x64-windows: 9.99 ms
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+Apache-2.0
+MIT
+Zlib
+The package opengl is compatible with built-in CMake targets via CMake v3.7 and prior syntax
+
+    find_package(OpenGL REQUIRED)
+    target_link_libraries(main PRIVATE ${OPENGL_LIBRARIES})
+    target_include_directories(main PRIVATE ${OPENGL_INCLUDE_DIR})
+
+and the CMake v3.8 and beyond imported target syntax
+
+    find_package(OpenGL REQUIRED)
+    target_link_libraries(main PRIVATE OpenGL::GL)
+
+introduction of various components
+
+    find_package(OpenGL REQUIRED COMPONENTS GL      # v3.8
+                                            GLU     # v3.8
+                                            GLX     # v3.10
+                                            EGL     # v3.10
+                                            OpenGL) # v3.10
+
+The OpenGL SDK is highly platform dependent and is usually an OS component. It's not realistic to build from source for every platform.
+
+    WINDOWS: is part of the Windows SDK which this package installs.
+    LINUX: the SDK may be installed from your distro's repo or from 3rd parties manually. There are too many to count.
+    APPLE: consult your distribution vendor on the state of OpenGL support: https://support.apple.com/en-us/HT202823
+
+glew provides CMake targets:
+
+  # Legacy CMake find module
+  find_package(GLEW REQUIRED)
+  target_link_libraries(main PRIVATE GLEW::GLEW)
+
+  # Modern CMake config package
+  find_package(GLEW CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE GLEW::GLEW)
+
+glew provides pkg-config modules:
+
+  # The OpenGL Extension Wrangler library
+  glew
+
+glfw3 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(glfw3 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE glfw)
+
+glfw3 provides pkg-config modules:
+
+  # A multi-platform library for OpenGL, window and input
+  glfw3
+
+The package glm provides CMake targets:
+
+    find_package(glm CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE glm::glm)
+
+    # Or use the header-only version
+    find_package(glm CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE glm::glm-header-only)
+
+imgui provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(imgui CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE imgui::imgui)
+
+implot provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(implot CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE implot::implot)
+
+All requested installations completed successfully in: 654 ms
