@@ -61,8 +61,8 @@ void load_gravity(const char* filename) {
 void dummy_data(int G = 10, int P = 100) {
 
 	for (int g = 0; g < G; g++) {
-		double x = (double)rand() / (double)RAND_MAX * 20.0 - 10.0;
-		double y = (double)rand() / (double)RAND_MAX * 20.0 - 10.0;
+		double x = (double)rand() / (double)RAND_MAX * 10.0 - 10.0;
+		double y = (double)rand() / (double)RAND_MAX * 10.0 - 10.0;
 		gx.push_back(x);
 		gy.push_back(y);
 		m.push_back(1);
@@ -81,6 +81,42 @@ void dummy_data(int G = 10, int P = 100) {
 	py.push_back(path_y);
 
 }
+
+void simulate_path(float start_x, float start_y, float start_vx, float start_vy) {
+    // current position and velocity
+    float x = start_x;
+    float y = start_y;
+    float vx = start_vx;
+    float vy = start_vy;
+    // vectors to store the path
+    std::vector<float> path_x;
+    std::vector<float> path_y;
+    // loop for checks
+    float ax = 0.0f;
+    float ay = 0.0f;
+
+    while (x > -10 && x < 10 && y < 10 && (ax*ax + ay*ay) < 4) {
+        gravity_acceleration(x, y, ax, ay);
+        vx += ax * 0.01f;
+        vy += ay * 0.01f;
+        x += vx * 0.01f;
+        y += vy * 0.01f;
+
+		// save current position
+    	path_x.push_back(x);
+    	path_y.push_back(y);
+	}
+
+	if (y > 10) {
+        printf("Success!");
+	}
+        else {
+        printf("failure!!!!!");
+		}
+}
+
+
+
 
 int main(int argc, const char* argv[]) {
 
