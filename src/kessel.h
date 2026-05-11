@@ -17,6 +17,7 @@
 
 // used to time events (currently only the main loop is timed)
 #include <chrono>
+#include <vector>
 
 extern std::vector<float> gx;
 extern std::vector<float> gy;
