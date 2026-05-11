@@ -1,30 +1,30 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main\ece3340-kessel-main\src\gui.cpp">
+    <ClCompile Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main2\ece3340-kessel-main\src\gui.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main\ece3340-kessel-main\src\main.cpp">
+    <ClCompile Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main2\ece3340-kessel-main\src\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main\ece3340-kessel-main\src\display.cpp">
+    <ClCompile Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main2\ece3340-kessel-main\src\display.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main\ece3340-kessel-main\src\kessel.h">
+    <ClInclude Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main2\ece3340-kessel-main\src\kessel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main\ece3340-kessel-main\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\Kenny Bui\Downloads\CLASSES\ECE3340 Num Methods\ece3340-kessel-main2\ece3340-kessel-main\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{BD6283FB-F0EA-35AE-B413-D0FB05A46D41}</UniqueIdentifier>
+      <UniqueIdentifier>{822FDEAE-83B4-3FAE-B485-55564F7D5D54}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{CF633EA0-EA07-35A6-BD3D-45AE80FF5AFC}</UniqueIdentifier>
+      <UniqueIdentifier>{15CE957C-1BD4-31E6-8792-C1EA2C4CCDF9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

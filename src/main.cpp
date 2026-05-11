@@ -29,6 +29,10 @@
 #include <iostream>
 #include <fstream>
 
+// my own stuff
+#include <cfloat>
+#include <cmath>
+
 #include <glm/glm.hpp>
 glm::vec3 a;
 
@@ -43,6 +47,12 @@ std::vector<float> m;
 std::vector< std::vector<float> > px;
 std::vector< std::vector<float> > py;
 
+float shortest_path_length = FLT_MAX;
+float longest_path_length = 0.0f;
+
+std::vector<float> shortest_x, shortest_y;
+std::vector<float> longest_x, longest_y;
+
 void load_gravity(const char* filename) {
 	std::ifstream gravity_file(filename);
 	if (!gravity_file)
@@ -54,15 +64,15 @@ void load_gravity(const char* filename) {
 		gravity_file >> x >> y >> mass >> c;
 		gx.push_back(x);
 		gy.push_back(y);
-		m.push_back(mass);
+		m.push_back(mass / 1e21f);
 	}
 }
 
 void dummy_data(int G = 10, int P = 100) {
 
 	for (int g = 0; g < G; g++) {
-		double x = (double)rand() / (double)RAND_MAX * 10.0 - 10.0;
-		double y = (double)rand() / (double)RAND_MAX * 10.0 - 10.0;
+		double x = (double)rand() / (double)RAND_MAX * 20.0 - 10.0;
+		double y = (double)rand() / (double)RAND_MAX * 20.0 - 10.0;
 		gx.push_back(x);
 		gy.push_back(y);
 		m.push_back(1);
@@ -81,6 +91,17 @@ void dummy_data(int G = 10, int P = 100) {
 	py.push_back(path_y);
 
 }
+void gravity_acceleration(float x, float y, float& ax, float& ay) {
+    ax = 0.0f;
+    ay = 0.0f;
+    for (int i = 0; i < gx.size(); i++) {
+        float dx = gx[i] - x;
+        float dy = gy[i] - y;
+        float r = sqrt(dx*dx + dy*dy);
+        ax += m[i] * dx / (r*r*r);
+        ay += m[i] * dy / (r*r*r);
+    }
+}
 
 void simulate_path(float start_x, float start_y, float start_vx, float start_vy) {
     // current position and velocity
@@ -94,13 +115,23 @@ void simulate_path(float start_x, float start_y, float start_vx, float start_vy)
     // loop for checks
     float ax = 0.0f;
     float ay = 0.0f;
+	float path_length = 0.0f;
 
-    while (x > -10 && x < 10 && y < 10 && (ax*ax + ay*ay) < 4) {
-        gravity_acceleration(x, y, ax, ay);
+	// loop which finds the path variables
+	while (x > -10 && x < 10 && y < 10) {
+		
+	// find gravity acceleration
+    gravity_acceleration(x, y, ax, ay);
+    if (ax*ax + ay*ay >= 4) break;
+	
+	// find new velocities and positions
         vx += ax * 0.01f;
         vy += ay * 0.01f;
         x += vx * 0.01f;
         y += vy * 0.01f;
+
+		// find path length
+		path_length += sqrt((vx * 0.01f)*(vx * 0.01f) + (vy * 0.01f)*(vy * 0.01f));
 
 		// save current position
     	path_x.push_back(x);
@@ -108,11 +139,18 @@ void simulate_path(float start_x, float start_y, float start_vx, float start_vy)
 	}
 
 	if (y > 10) {
-        printf("Success!");
-	}
-        else {
-        printf("failure!!!!!");
+		if (path_length > longest_path_length) {
+			longest_path_length = path_length;
+			longest_x = path_x;
+			longest_y = path_y;
 		}
+
+		if (path_length < shortest_path_length) {
+			shortest_path_length = path_length;
+			shortest_x = path_x;
+			shortest_y = path_y;
+		}
+	}
 }
 
 
@@ -196,6 +234,27 @@ int main(int argc, const char* argv[]) {
 	if (argc > 1) load_gravity(argv[1]);
 	else dummy_data();
 
+	// runs 200 sims
+	for (int run = 0; run < 200; run++) {
+    float start_x = (float)rand() / (float)RAND_MAX * 10.0f - 5.0f;
+    float start_y = -10.0f;
+    float s = (float)rand() / (float)RAND_MAX * 3.0f + 2.0f;
+    float theta = (float)rand() / (float)RAND_MAX * (M_PI/2) + (M_PI/4);
+    float vx = s * cos(theta);
+    float vy = s * sin(theta);
+    simulate_path(start_x, start_y, vx, vy);
+}
+
+printf("Shortest path length: %f\n", shortest_path_length);
+printf("Longest path length: %f\n", longest_path_length);
+printf("Shortest path points: %d\n", (int)shortest_x.size());
+printf("Longest path points: %d\n", (int)longest_x.size());
+
+	// push best paths to plot right before main rendering loop
+	px.push_back(shortest_x);
+	py.push_back(shortest_y);
+	px.push_back(longest_x);
+	py.push_back(longest_y);
 
 	/*
 	* This is what we call the "main rendering loop" (sometimes in gaming you'll call it the "main game loop".

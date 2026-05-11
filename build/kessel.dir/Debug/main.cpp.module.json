@@ -5,7 +5,7 @@
         {
             "primary-output": "kessel.dir\\Debug\\main.obj",
             "outputs": [
-                "C:\\Users\\Kenny Bui\\Downloads\\CLASSES\\ECE3340 Num Methods\\ece3340-kessel-main\\ece3340-kessel-main\\build\\kessel.dir\\Debug\\vc145.pdb",
+                "C:\\Users\\Kenny Bui\\Downloads\\CLASSES\\ECE3340 Num Methods\\ece3340-kessel-main2\\ece3340-kessel-main\\build\\kessel.dir\\Debug\\vc145.pdb",
                 "kessel.dir\\Debug\\"
             ],
             "requires": []
